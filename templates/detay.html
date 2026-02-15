@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Detay Düzenle</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+</head>
+
+<body>
+
+    <div class="form-container">
+        <div class="form-karti">
+            <h2>{{ h.ad }} Bilgilerini Düzenle</h2>
+
+            <form action="/detay/{{ h.hayvan_id }}" method="POST">
+
+                <div class="form-group">
+                    <label>Adı:</label>
+                    <input type="text" name="ad" value="{{ h.ad }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Türü:</label>
+                    <input type="text" name="tur" value="{{ h.tur }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Cinsi:</label>
+                    <input type="text" name="cins" value="{{ h.cins }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Yaşı:</label>
+                    <input type="number" name="yas" value="{{ h.yas }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Sağlık Durumu:</label>
+                    <input type="text" name="saglik" value="{{ h.saglik_durumu }}">
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" name="sahiplenildi_mi" style="width:auto;" {% if h.sahiplenildi_mi==1
+                        %}checked{% endif %}>
+                    <label style="margin:0; cursor:pointer;">Sahiplenildi mi?</label>
+                </div>
+
+                <button type="submit" class="btn btn-kaydet">💾 Değişiklikleri Kaydet</button>
+            </form>
+
+            <a href="/sil/{{ h.hayvan_id }}" class="btn btn-sil"
+                onclick="return confirm('Bu kaydı silmek istediğine emin misin?')">🗑️ Kaydı Sil</a>
+
+            <a href="/" class="geri-link">← Listeye Geri Dön</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

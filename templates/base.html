@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Barınak Sistemi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+</head>
+
+<body>
+
+    <div class="ust-bar">
+        <h1>🐾 Barınak Yönetim</h1>
+        <a href="/ekle" class="btn-ekle"><i class="fa-solid fa-plus"></i> Yeni Hayvan Ekle</a>
+    </div>
+
+    <div class="nav">
+        <a href="/">Tümü</a>
+        <a href="/bekleyenler">Bekleyenler</a>
+        <a href="/sahiplenilenler">Sahiplenilenler</a>
+    </div>
+
+    <h2 class="sayfa-baslik">{{ baslik }}</h2>
+
+    <div class="liste">
+        {% for h in hayvanlar %}
+        <a href="/detay/{{ h.hayvan_id }}" class="kart">
+
+            <div class="kart-resim">
+                <img src="/{{ h.foto_path }}" onerror="this.src='/static/foto/default.jpg'" alt="Hayvan">
+            </div>
+
+            <div class="kart-bilgi">
+                <div class="baslik-satiri">
+                    <h3>{{ h.ad }}</h3>
+                    <span class="yas-etiketi">{{ h.yas }} Yaş</span>
+                </div>
+
+                <div class="tur-cins">
+                    <i class="fa-solid fa-paw"></i> {{ h.tur }} / {{ h.cins }} | {{ h.cinsiyet }}
+                </div>
+
+                <div class="saglik-durumu">
+                    <i class="fa-solid fa-heart-pulse"></i> {{ h.saglik_durumu }}
+                </div>
+
+                {% if h.sahiplenildi_mi == 1 %}
+                <div class="sahip-kutusu dolu">
+
+                    {% if h.sahip_adi %}
+                    <strong>👤 Sahibi:</strong> {{ h.sahip_adi }} <br>
+                    <strong>📞 Tel:</strong> {{ h.sahip_tel }}
+                    {% else %}
+                    <small>⚠️ Veritabanında sahip kaydı bulunamadı. (ID Eşleşmedi)</small>
+                    {% endif %}
+
+                </div>
+                {% else %}
+                <div class="sahip-kutusu bos">
+                    🏠 Yuva Arıyor
+                </div>
+                {% endif %}
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+</body>
+
+</html>

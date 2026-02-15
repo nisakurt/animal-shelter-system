@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Hayvan Sahiplendir</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <!-- Ayrı CSS dosyan -->
+    <link rel="stylesheet" href="/static/css/base.css">
+</head>
+
+<body class="bg-light">
+
+    <div class="container">
+        <div class="form-card">
+
+            <h2 class="text-center mb-4">🐾 <span>Hayvan Sahiplendirme</span></h2>
+
+            <div class="animal-info">
+                <strong>Hayvan Adı:</strong> {{ hayvan.ad }} <br>
+                <strong>ID:</strong> {{ hayvan.hayvan_id }}
+            </div>
+
+            <form method="POST">
+
+                <label class="form-label">Sahip Adı</label>
+                <input type="text" name="ad_soyad" class="form-control" required placeholder="Örn: Ahmet Yılmaz">
+
+                <label class="form-label mt-3">Telefon</label>
+                <input type="text" name="telefon" class="form-control" required placeholder="Örn: 0532 000 00 00">
+
+                <label class="form-label mt-3">Adres</label>
+                <input type="text" name="adres" class="form-control" placeholder="Adres bilgisi">
+
+                <button class="btn btn-success w-100 mt-4">Sahiplendir</button>
+
+                <a href="/detay/{{ hayvan.hayvan_id }}" class="btn btn-outline-secondary w-100 mt-2">
+                    İptal Et
+                </a>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>
